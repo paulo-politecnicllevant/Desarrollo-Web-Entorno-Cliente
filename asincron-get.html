@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div id="app"></div>
+<script>
+    /*for(let i = 0; i <= 10; i++) {
+        fetch("https://theteacher.codiblau.com/public/exercicis/other/asincron-get?num="+i)
+            .then(function (resposta) {
+                resposta.text()
+            })
+            .then(function (r) {
+                console.log(r)
+            })
+    }
+
+     */
+
+    //ORDENADO CON PETICIONES MÚLTPILES -> 7 SEGUNDOS
+    const peticiones = []
+
+    for(let i = 0; i <= 10; i++) {
+        const peticion = fetch("https://theteacher.codiblau.com/public/exercicis/other/asincron-get?num="+i)
+            .then(function (r) {
+                r.text()
+            })
+        peticiones.push(peticion)
+    }
+    Promise.all(peticiones).then(function (resultados) { //2 arrays, una de peticiones y otra de respuestas
+        for (const r of resultados) {
+            console.log(r)
+        }
+    })
+</script>
+</body>
+</html>
