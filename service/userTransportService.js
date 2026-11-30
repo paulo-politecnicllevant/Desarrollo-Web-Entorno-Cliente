@@ -14,14 +14,40 @@ function getUsers(){
     return usuarisH;
      */
 
-    return fetch("https://theteacher.codiblau.com/exercicis/other/usuaris/list")
-        .then(function(resposta){
-            return resposta.json()
-        })
-        .then(function(resposta){
-            console.log(resposta);
-            //TODO
-        })
+    return fetch("https://theteacher.codiblau.com/public/exercicis/other/usuaris/list")
+        .then(r => r.json())
+        .then((usuaris)=>{
+            const usuarisFiltrats = usuaris
+            .map(u=>clientToDomain(u))
+            .filter(function(usuari){
+                return usuari.surname1.toLowerCase().includes('h') ||
+                    usuari.surname2.toLowerCase().includes('h');
+            });
+
+        for (const uf of usuarisFiltrats){
+            fetch("https://theteacher.codiblau.com/public/exercicis/other/usuaris/transport", {
+                method: 'post',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: `idtransport=${uf.transport}`
+            })
+                .then(r=>r.json())
+                .then(transport=>{
+                    console.log(transport);
+                })
+            }
+        }); // <-- ERROR DE MAPEIG!! MAI S'HA DE RETORNAR EL QUE ES RETORNA DEL SERVIDOR
+
+
+    function getTransportById(id){
+        //Return new Transport
+    }
+
+    function clientToDomain(u){
+        return new User(u.username, u.nom, u.cognom1, u.cognom2, u.transport_idtransport)
+    }
+
 }
 
 

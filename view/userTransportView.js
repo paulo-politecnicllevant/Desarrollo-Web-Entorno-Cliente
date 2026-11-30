@@ -1,89 +1,47 @@
-function pintarUsuaris(usuaris) {
-    const app = document.getElementById("app");
+function pintarTaulaUsuaris(usuaris) {
+    const table = document.createElement('table');
 
-    const taula = document.createElement("table");
+    const trHeader = document.createElement('tr');
 
-    const capcalera = document.createElement("thead");
-    const filaCapcalera = document.createElement("tr");
+    const thUsername = document.createElement('th');
+    thUsername.textContent = "Nom de usuari"
+    trHeader.appendChild(thUsername);
 
-    const columnes = [
-        "Username",
-        "Nom",
-        "Cognom 1",
-        "Cognom 2",
-        "Nom complet",
-        "Inicials",
-        "Transport"
-    ];
+    const thNom = document.createElement('th');
+    thNom.textContent = "Nom";
+    trHeader.appendChild(thNom);
 
-    columnes.forEach(function(columna) {
-        const th = document.createElement("th");
-        th.textContent = columna;
+    const thCognom1 = document.createElement('th');
+    thCognom1.textContent = "Cognom 1";
+    trHeader.appendChild(thCognom1);
 
-        filaCapcalera.appendChild(th);
-    });
+    const thCognom2 = document.createElement('th');
+    thCognom2.textContent = "Cognom 2";
+    trHeader.appendChild(thCognom2);
 
-    capcalera.appendChild(filaCapcalera);
-    taula.appendChild(capcalera);
+    table.appendChild(trHeader);
 
-    const body = document.createElement("tbody");
+    for(const usuari of usuaris){
+        const tr = document.createElement('tr');
 
-    usuaris.forEach(function(usuari) {
-        const trFila = document.createElement("tr");
+        const thUsername = document.createElement('td');
+        thUsername.textContent = usuari.username
+        tr.appendChild(thUsername);
 
-        //Username
-        const tdUsername = document.createElement("td");
-        tdUsername.textContent = usuari.username;
-        trFila.appendChild(tdUsername);
+        const thNom = document.createElement('td');
+        thNom.textContent = usuari.name
+        tr.appendChild(thNom);
 
-        //Nom
-        const tdNom = document.createElement("td");
-        tdNom.textContent = usuari.name
-        trFila.appendChild(tdNom);
+        const thCognom1 = document.createElement('td');
+        thCognom1.textContent = usuari.surname1
+        tr.appendChild(thCognom1);
 
-        //Cognom 1
-        const tdCognom1 = document.createElement("td");
-        tdCognom1.textContent = usuari.surname1
-        trFila.appendChild(tdCognom1);
+        const thCognom2 = document.createElement('td');
+        thCognom2.textContent = usuari.surname2
+        tr.appendChild(thCognom2);
 
-        //Cognom 2
-        const tdCognom2 = document.createElement("td");
-        tdCognom2.textContent = usuari.surname2
-        trFila.appendChild(tdCognom2);
+        table.appendChild(tr);
+    }
 
-        //Nom complet
-        const tdNomComplet = document.createElement("td");
-        tdNomComplet.textContent =
-            usuari.name + " " +
-            usuari.surname1 + " " +
-            usuari.surname2;
-
-
-        trFila.appendChild(tdNomComplet);
-
-        //Inicials
-        const tdInicials = document.createElement("td");
-
-        tdInicials.textContent =
-            usuari.name.charAt(0) +
-            usuari.surname1.charAt(0);
-
-
-        trFila.appendChild(tdInicials);
-
-        //Transport
-        const tdTransport = document.createElement("td");
-
-        if (usuari.transport !== null) {
-            tdTransport.textContent = usuari.transport.name;
-        } else {
-            tdTransport.textContent = "";
-        }
-
-        trFila.appendChild(tdTransport);
-        body.appendChild(trFila);
-    });
-
-    taula.appendChild(body);
-    app.appendChild(taula);
+    document.querySelector("#app").appendChild(table);
 }

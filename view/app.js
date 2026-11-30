@@ -1,4 +1,5 @@
 const usuaris = getUsers()
-console.log(usuaris)
-
-pintarUsuaris(usuaris);
+    .then(usuaris=>{
+        console.log("Usuaris app", usuaris)
+        pintarTaulaUsuaris(usuaris);
+})
