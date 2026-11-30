@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<button id="regular">Boton normal</button>
+<button id="arrow">Boton arrow</button>
+<script>
+    //EJEMPLO 1
+    //REGULAR FUNCTION --> SCOPE INSTANCIA
+    document.querySelector("#regular").addEventListener("click", function (){
+        console.log("regular", this)
+        this.style.backgroundColor = "red"
+    })
+
+    //ARROW FUNCTION --> SCOPE DEFINICION
+    document.querySelector("#arrow").addEventListener("click", ()=>{
+        console.log("arrow", this)
+        this.style.backgroundColor = "blue"
+    })
+
+    //EJEMPLO 2
+    function Persona(nom, cognom1, cognom2){
+        this.nom = nom
+        this.cognom1 = cognom1
+        this.cognom2 = cognom2
+        this.regular = function(){
+            return this.nom
+        }
+        this.arrow = ()=> this.nom
+    }
+
+    const miquel = new Persona("miquel", "gaia", "pasqual")
+    //miquel.inicials = inicials
+
+    function inicials(){
+        return this.nom[0]+this.cognom1[0]+this.cognom2[0]
+    }
+    const inic = inicials.bind(miquel)
+
+    console.log(miquel.nom, miquel.cognom1, miquel.cognom2, miquel.regular(), miquel.arrow())
+
+
+    //EJEMPLOS VARIOS
+    //EJEMPLO 1
+    const nom = 'Maria'
+
+    function regular1(){
+        const edat = 10
+        console.log(nom ,edat)
+    }
+
+    const arrow1 = ()=>{
+        const edat = 10
+        console.log(nom ,edat)
+    }
+    regular1()
+    arrow1()
+
+    //EJEMPLO 2 - OBJETO
+    const persona = {
+        nom: 'maria',
+        regular: function(){
+            console.log("persona obj regular:",this.nom, persona.nom, this)
+        },
+        arrow: ()=> {
+            console.log("persona obj arrow:",this.nom, persona.nom, this)
+        }
+    }
+    persona.regular()
+    persona.arrow()
+
+    //EJEMPLO 3 - CALLBACKS
+    const comptadorRegular = {
+        valor: 10,
+        incrementar(){
+            setTimeout(function(){
+                this.valor++
+                console.log("regular",this.valor, this)
+            }.bind(this.valor), 1000)
+        }
+    }
+    comptadorRegular.incrementar()
+
+    const comptadorArrow = {
+        valor: 10,
+        incrementar(){
+            setTimeout(function(){
+                this.valor++
+                console.log("arrow",this.valor, this)
+            }, 1000)
+        }
+    }
+    comptadorArrow.incrementar()
+</script>
+</body>
+</html>
