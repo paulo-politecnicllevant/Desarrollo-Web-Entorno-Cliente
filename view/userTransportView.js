@@ -1,4 +1,4 @@
-function pintarTaulaUsuaris(usuaris) {
+export function pintarTaulaUsuaris(usuaris) {
     const table = document.createElement('table');
 
     const trHeader = document.createElement('tr');

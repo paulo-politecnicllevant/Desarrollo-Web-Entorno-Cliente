@@ -1,4 +1,7 @@
-function getUsers(){
+import {User} from "../domain/user.js";
+import {Transport} from "../domain/transport.js";
+
+export function getUsers(){
     /*
     const usuaris = [
         new User('jgalmes', 'Joan', 'Galmés', 'Riera', null),
@@ -18,36 +21,41 @@ function getUsers(){
         .then(r => r.json())
         .then((usuaris)=>{
             const usuarisFiltrats = usuaris
-            .map(u=>clientToDomain(u))
+            .map(u=>clientToDomain(u. getTransportById(xxxxx)))
             .filter(function(usuari){
                 return usuari.surname1.toLowerCase().includes('h') ||
                     usuari.surname2.toLowerCase().includes('h');
             });
 
-        for (const uf of usuarisFiltrats){
-            fetch("https://theteacher.codiblau.com/public/exercicis/other/usuaris/transport", {
-                method: 'post',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded'
-                },
-                body: `idtransport=${uf.transport}`
-            })
-                .then(r=>r.json())
-                .then(transport=>{
-                    console.log(transport);
-                })
-            }
-        }); // <-- ERROR DE MAPEIG!! MAI S'HA DE RETORNAR EL QUE ES RETORNA DEL SERVIDOR
+        /*for (const uf of usuarisFiltrats){
+            getTransportById(1)
+        }*/
 
+        return usuarisFiltrats
+        });
 
     function getTransportById(id){
-        //Return new Transport
+        fetch("https://theteacher.codiblau.com/public/exercicis/other/usuaris/transport", {
+            method: 'post',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: `idtransport=`+id
+        })
+            .then(r=>r.json())
+            .then(transport=>{
+                console.log(transport);
+                return clientToTransportDomain(transport);
+            })
     }
 
     function clientToDomain(u){
-        return new User(u.username, u.nom, u.cognom1, u.cognom2, u.transport_idtransport)
+        return new User(u.username, u.nom, u.cognom1, u.cognom2, 1)
     }
 
+    function clientToTransportDomain(t){
+        return new Transport(t.id, t.nom, t.url)
+    }
 }
 
 
