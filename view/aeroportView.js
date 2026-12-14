@@ -1,20 +1,23 @@
-import {loadAirports} from "../service/aeroportService.js";
+import {loadAirports, cerca} from "../service/aeroportService.js";
 
 (async () => {
     console.log("IIFE")
-    pintarInput()
     /*loadAirports().then((r)=>{
         console.log(r)
     })*/
     const aeroports = await loadAirports()
     console.log(aeroports)
+    pintarInput(aeroports)
     pintarTaula(aeroports)
 })()
 
-function pintarInput(){
+function pintarInput(aeroports) {
     const input = document.createElement("input");
     input.addEventListener('input', ()=> {
         console.log("Dins input", input.value)
+        const aeroportsFiltrats = cerca(aeroports, input.value)
+        console.log("Aeroports filtrats", aeroportsFiltrats)
+        pintarTaula(aeroportsFiltrats)
     })
 
     const label = document.createElement("label");
@@ -25,7 +28,13 @@ function pintarInput(){
 }
 
 export function pintarTaula(aeroports){
+    const isTaulaCreada = document.querySelector('#taula-airport')
+    if(isTaulaCreada){
+        document.querySelector('#taula-airport').remove()
+    }
+
     const table = document.createElement('table');
+    table.id = 'taula-airport'
 
     const trHeader = document.createElement('tr');
 

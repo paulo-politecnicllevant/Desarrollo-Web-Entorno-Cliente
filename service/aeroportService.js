@@ -1,7 +1,9 @@
 import {Aeroport} from "../model/aeroport.js";
 
-function cerca(){
-
+export function cerca(aeroports, cerca){
+    return aeroports.filter(aeroport=>
+        aeroport.nom.toLowerCase().includes(cerca.toLowerCase()) ||
+        aeroport.codi.toLowerCase().includes(cerca.toLowerCase()))
 }
 
 export async function loadAirports(){
