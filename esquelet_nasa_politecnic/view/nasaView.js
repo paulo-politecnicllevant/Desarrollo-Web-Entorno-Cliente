@@ -9,6 +9,11 @@ export class NasaView {
 
     pintarDates() {
         const dates = this.#nasaService.getDates();
-        //TODO: pintar fechas
+
+        for(const date of dates){
+            const option = document.createElement("option");
+            option.innerText = date.label
+            document.querySelector("#dates").appendChild(option);
+        }
     }
 }
