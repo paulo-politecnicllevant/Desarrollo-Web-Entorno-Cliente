@@ -17,8 +17,8 @@ export class NasaService {
             .then(json => json.map(a => new Asteroide(
                 a.asteroid_name,
                 a.asteroid_esperillos,
-                a.asteroid_diameter_mm,
-                a.asteroid_diameter_mm,
+                a.asteroid_diameter_mm, //¿Lo mismo?
+                a.asteroid_diameter_mm, //¿Lo mismo?
                 null
             )));
     }
