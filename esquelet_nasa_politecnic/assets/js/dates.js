@@ -15,7 +15,7 @@ export function getDates() {
     return result;
 }
 
-function getSelectValues(select) {
+export function getSelectValues(select) {
     const options = select && select.options;
     return Array.from(options).filter(opt => opt.selected).map(opt => opt.value || opt.text)
 }
