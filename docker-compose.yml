@@ -1,0 +1,13 @@
+name: practica-vue
+
+services:
+  vue:
+    build:
+      dockerfile: vue/Dockerfile
+    tty: true
+    stdin_open: true
+    working_dir: "/app"
+    volumes:
+      - "./:/app"
+    ports:
+      - "5173:5173"
